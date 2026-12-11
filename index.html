@@ -23,11 +23,11 @@ a{color:var(--or2)}
 .fill{background:var(--fill);color:var(--fillink);border:1px dashed #8a5a22;border-radius:4px;padding:1px 6px;font-size:.88em;font-weight:500;font-family:Inter,sans-serif;letter-spacing:0}
 .note{font-size:13.5px;color:var(--mute)}
 .or{color:var(--or)}
-.btn{display:inline-flex;transition:background .15s;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:8px;background:var(--or);color:#0a0a0a;font:700 17px Archivo,Inter,sans-serif;text-decoration:none;border:2px solid var(--or);box-shadow:0 8px 30px rgba(255,106,19,.28)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:8px;background:var(--or);color:#0a0a0a;font:700 17px Archivo,Inter,sans-serif;text-decoration:none;border:2px solid var(--or);box-shadow:0 8px 30px rgba(255,106,19,.28)}
 .btn:hover{background:var(--or2);border-color:var(--or2)}
 .btn.ghost{background:transparent;color:var(--or);box-shadow:none}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hero{min-height:100svh;display:flex;align-items:center;padding:clamp(18px,3vh,36px) max(5vw,16px);background:radial-gradient(ellipse 70% 55% at 50% 62%,rgba(255,106,19,.2),transparent 70%),var(--bg)}
+.hero{min-height:100svh;display:flex;align-items:center;padding:clamp(18px,3vh,36px) max(5vw,16px)}
 .hwrap{width:100%;max-width:1100px;margin:0 auto}
 .sub{display:inline-block;margin:0 auto 14px;padding:6px 14px;border:1px solid #5a3a1a;border-radius:999px;color:var(--or2);font-size:14px;font-weight:500}
 .hero h1{font-size:clamp(28px,4.2vw,46px);max-width:30ch;margin:0 auto 10px}
@@ -80,7 +80,35 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .stick .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 @media(max-width:520px){.stick span{display:none}.stick .btn{width:100%}}
 footer{padding-bottom:90px!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes breathe{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
+@keyframes ring{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+@keyframes shine{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero::before{content:"";position:absolute;inset:-10%;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(255,106,19,.22),transparent 70%);animation:breathe 5s ease-in-out infinite alternate;pointer-events:none}
+.hwrap{position:relative}
+.hwrap>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hwrap>:nth-child(2){animation-delay:.1s}.hwrap>:nth-child(3){animation-delay:.2s}.hwrap>:nth-child(4){animation-delay:.32s}.hwrap>:nth-child(5){animation-delay:.45s}
+.play{position:relative;transition:transform .25s}
+.video:hover .play{transform:scale(1.08)}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--or);animation:ring 2s ease-out infinite}
+.video{transition:box-shadow .3s,transform .3s}
+.video:hover{box-shadow:0 24px 90px rgba(255,106,19,.38)}
+.btn{position:relative;overflow:hidden;transition:background .15s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,106,19,.4)}
+.btn:not(.ghost)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+.mods div,.slot{transition:transform .25s,border-color .25s}
+.mods div:hover,.slot:hover{transform:translateY(-4px);border-color:var(--or)}
+details[open] p{animation:fadein .3s ease-out}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .bar{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .lbl{opacity:0;transition:opacity .5s}
+.js .ladder.in .bar{transform:none}.js .ladder.in .lbl{opacity:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .lbl{opacity:1;transform:none}.js .bar{transform:none}}
 </style>
 </head>
 <body>
@@ -91,7 +119,7 @@ footer{padding-bottom:90px!important}
   <p class="desc">Watch the short video to see the GenAI, MLOps and system design skills higher-paying roles test for, and how to build them alongside a full-time job.</p>
 
   <div class="video" role="img" aria-label="Video sales letter player">
-    <div class="play"></div>
+    <div class="play"><span class="ring"></span></div>
     <div class="vlabel"><span class="fill">VSL video to add</span></div>
   </div>
 
@@ -208,7 +236,7 @@ const bands=[
   ["Production AI engineer, senior",65,120,"₹65L–1.2Cr",0],
   ["GenAI / LLM engineer, senior",80,150,"₹80L–1.5Cr",0]
 ];
-document.getElementById('rows').innerHTML=bands.map(b=>`<div class="row"><span>${b[0]}</span><div class="track"><div class="bar${b[4]?' hi':''}${(b[2]-b[1])/max<.3?' out':''}" style="left:${b[1]/max*100}%;width:${(b[2]-b[1])/max*100}%">${b[3]}</div>${(b[2]-b[1])/max<.3?`<span class="lbl" style="left:${b[2]/max*100}%">${b[3]}</span>`:''}</div></div>`).join('');
+document.getElementById('rows').innerHTML=bands.map((b,i)=>`<div class="row"><span>${b[0]}</span><div class="track"><div class="bar${b[4]?' hi':''}${(b[2]-b[1])/max<.3?' out':''}" style="left:${b[1]/max*100}%;width:${(b[2]-b[1])/max*100}%;transition-delay:${i*.15}s">${b[3]}</div>${(b[2]-b[1])/max<.3?`<span class="lbl" style="left:${b[2]/max*100}%;transition-delay:${i*.15+.6}s">${b[3]}</span>`:''}</div></div>`).join('');
 
 const mods=[
   ["+30–50%","LLM apps: RAG and agents","Build a retrieval and agent system on real data, with evaluation, the way it runs in production."],
@@ -230,6 +258,13 @@ const st=document.getElementById('stick'),hero=document.querySelector('.hero'),b
 let hv=true,bv=false;const upd=()=>{const on=!hv&&!bv;st.classList.toggle('on',on);st.setAttribute('aria-hidden',!on);st.querySelector('a').tabIndex=on?0:-1};
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===hero)hv=e.isIntersecting;else bv=e.isIntersecting}upd()});io.observe(hero);io.observe(bk);
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('js');
+  const els=[...document.querySelectorAll('section h2,section > .wrap > p,section > .narrow > p,.ladder,.quotes blockquote,.mods > div,ul.ok li,ul.no li,.photo,.slot,section .cta,.offer,details')];
+  els.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,6)*0.08+'s'});
+  const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>ro.observe(el));
+}
 }
 </script>
 </body>
