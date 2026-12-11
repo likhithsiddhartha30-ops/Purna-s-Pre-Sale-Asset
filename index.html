@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purnachandar VSL page</title>
+<meta name="claude:search" content="A video sales letter landing page draft in black and orange for a hands-on data science, GenAI and MLOps training programme for working data professionals with 3 to 5 years of experience. The first screen holds a subheading, headline, short description, large video player and call booking button, followed by the skills covered, a sourced pay ladder chart, who it is for, the trainer, learner results, price and an FAQ. Highlighted chips mark details still to be filled in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#151515;--ink:#f4f1ec;--mute:#a8a29a;--or:#ff6a13;--or2:#ff8c42;--rule:#2a2724;--fill:#3d2a12;--fillink:#ffc58f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.06;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,40px)}h3{font-size:20px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--or2)}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.narrow{max-width:900px;margin:0 auto}
+.c{text-align:center}.c p{margin-inline:auto}
+.fill{background:var(--fill);color:var(--fillink);border:1px dashed #8a5a22;border-radius:4px;padding:1px 6px;font-size:.88em;font-weight:500;font-family:Inter,sans-serif;letter-spacing:0}
+.note{font-size:13.5px;color:var(--mute)}
+.or{color:var(--or)}
+.btn{display:inline-flex;transition:background .15s;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:8px;background:var(--or);color:#0a0a0a;font:700 17px Archivo,Inter,sans-serif;text-decoration:none;border:2px solid var(--or);box-shadow:0 8px 30px rgba(255,106,19,.28)}
+.btn:hover{background:var(--or2);border-color:var(--or2)}
+.btn.ghost{background:transparent;color:var(--or);box-shadow:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{min-height:100svh;display:flex;align-items:center;padding:clamp(18px,3vh,36px) max(5vw,16px);background:radial-gradient(ellipse 70% 55% at 50% 62%,rgba(255,106,19,.2),transparent 70%),var(--bg)}
+.hwrap{width:100%;max-width:1100px;margin:0 auto}
+.sub{display:inline-block;margin:0 auto 14px;padding:6px 14px;border:1px solid #5a3a1a;border-radius:999px;color:var(--or2);font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(28px,4.2vw,46px);max-width:30ch;margin:0 auto 10px}
+.desc{font-size:clamp(15.5px,1.4vw,18px);color:var(--mute);max-width:62ch;margin:0 auto}
+.video{position:relative;aspect-ratio:16/9;width:min(100%,calc((100svh - 410px)*16/9));min-width:min(100%,300px);margin:clamp(16px,2.6vh,26px) auto;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1c1c1c,#0f0f0f);border:2px solid var(--or);box-shadow:0 20px 70px rgba(255,106,19,.25);display:grid;place-items:center}
+.play{width:clamp(64px,10vw,96px);aspect-ratio:1;border-radius:50%;background:var(--or);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,106,19,.18)}
+.play::after{content:"";border-left:clamp(20px,3vw,30px) solid #0a0a0a;border-top:clamp(12px,1.9vw,18px) solid transparent;border-bottom:clamp(12px,1.9vw,18px) solid transparent;margin-left:6px}
+.vlabel{position:absolute;bottom:14px;left:0;right:0;text-align:center}
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:30px}
+.mods div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:24px}
+.mods p{color:var(--mute);font-size:15.5px;margin:0}
+.lift{display:block;font:800 30px Archivo,sans-serif;color:var(--or);margin-bottom:6px}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:clamp(18px,3vw,34px);margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.row:first-child{border-top:0}
+.row span{font-size:14px;line-height:1.3}
+.track{position:relative;height:32px}
+.bar{position:absolute;top:0;height:100%;border-radius:4px;background:#3a2a1e;color:var(--ink);display:flex;align-items:center;padding-inline:8px;font-size:13px;font-weight:600;white-space:nowrap}
+.bar.hi{background:var(--or);color:#0a0a0a}
+.bar.out{color:transparent}
+.lbl{position:absolute;top:0;height:100%;display:flex;align-items:center;padding-left:8px;font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.axis{margin-left:0}}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:6px 0 0 calc(10em + 12px)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:28px}
+.quotes blockquote{margin:0;font:600 20px/1.35 Archivo,sans-serif;border-left:3px solid var(--or);padding-left:16px}
+.quotes cite{display:block;font:13.5px Inter,sans-serif;color:var(--mute);margin-top:10px;font-style:normal}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+ul.ok,ul.no{list-style:none;padding:0;margin:0}
+ul.ok li,ul.no li{padding:11px 0 11px 30px;border-bottom:1px solid var(--rule);position:relative}
+ul.ok li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:6px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+ul.no li::before{content:"";position:absolute;left:4px;top:23px;width:12px;height:2px;background:var(--mute)}
+.alt{background:#111}
+.about{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr)}}
+.photo{aspect-ratio:4/5;width:100%;max-width:240px;border-radius:10px;background:var(--panel);border:2px dashed #5a3a1a;display:grid;place-items:center;text-align:center;padding:16px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.slot{border:2px dashed #5a3a1a;border-radius:10px;padding:22px;min-height:150px;background:var(--panel)}
+.offer{border:2px solid var(--or);border-radius:14px;padding:clamp(22px,4vw,44px);background:radial-gradient(ellipse at top,rgba(255,106,19,.14),transparent 60%),var(--panel)}
+.offer ul{text-align:left;max-width:520px;margin:20px auto}
+.big{font:800 clamp(36px,5vw,52px)/1 Archivo,sans-serif;margin:8px 0 14px}
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--or);font-size:22px;line-height:1}details[open] summary::after{content:"\2013"}
+details p{margin:12px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:18px;padding:10px max(5vw,16px);background:rgba(10,10,10,.94);border-top:1px solid var(--rule);transform:translateY(100%);transition:transform .25s}
+.stick.on{transform:none}
+.stick .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
+@media(max-width:520px){.stick span{display:none}.stick .btn{width:100%}}
+footer{padding-bottom:90px!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="hwrap c">
+  <p class="sub">For data analysts, data scientists and ML engineers with 3 to 5 years of experience</p>
+  <h1>Move to the <span class="or">₹26–50 LPA</span> band in data and AI without quitting your job</h1>
+  <p class="desc">Watch the short video to see the GenAI, MLOps and system design skills higher-paying roles test for, and how to build them alongside a full-time job.</p>
+
+  <div class="video" role="img" aria-label="Video sales letter player">
+    <div class="play"></div>
+    <div class="vlabel"><span class="fill">VSL video to add</span></div>
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="#book">Book my free strategy call</a>
+    <span class="note">Free 20-minute call</span>
+  </div>
+</div></header>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Stuck at your level while the job ads keep changing?</h2>
+  <p>Most data professionals at 3 to 6 years earn about ₹10 to 20 LPA. Product companies, GCCs and GenAI roles pay ₹26 to 50 LPA at around 3 years, and they ask for skills a day job rarely teaches.</p>
+  <div class="ladder" aria-label="Pay bands in India for data and AI roles">
+    <h3>Where the pay jumps are in data and AI, India</h3>
+    <p class="note">Annual pay ranges, ₹ lakh per annum</p>
+    <div id="rows"></div>
+    <div class="axis"><span>0</span><span>50</span><span>100</span><span>150</span></div>
+    <p class="note" style="margin:14px 0 0">Sources: <a href="https://www.businesstoday.in/latest/trends/story/from-rs-5-lpa-to-rs-45-lpa-how-indias-ai-ml-salaries-are-set-to-surge-by-2026-510353-2026-01-11">Business Today, Jan 2026</a>; <a href="https://resources.instahyre.com/blog/ai-engineer-salary-in-india/">Instahyre, 2026</a>.</p>
+  </div>
+  <div class="quotes">
+    <blockquote>"Lesser roles for data scientists means slower growth past the first few levels."<cite>Data scientist, <a href="https://www.teamblind.com/post/data-scientist-tc-india-eaokshc6">Blind</a></cite></blockquote>
+    <blockquote>"In Naukri I can't find any job offering more than ~40LPA."<cite>Quoted in <a href="https://www.businesstoday.in/latest/trends/story/how-do-you-land-rs-1-crore-job-redditors-reveal-how-real-high-earners-do-it-luck-networking-or-462714-2025-01-31">Business Today</a></cite></blockquote>
+    <blockquote>"I complete one certification and four new pop up."<cite>IT professional, <a href="https://analyticsindiamag.com/it-services/i-am-sick-and-tired-of-constant-upskilling-expectations-in-indian-it">AIM</a></cite></blockquote>
+  </div>
+  <div class="cta" style="margin-top:36px"><a class="btn" href="#book">Find out where you can move next</a></div>
+</div></section>
+
+<section class="band alt" id="learn"><div class="wrap">
+  <h2>What you'll build: the skills that move pay</h2>
+  <p class="note" style="font-size:16px">Chosen from salary data. You ship a working project in each, so you have something real to show in interviews. <span class="fill">Confirm final topics</span></p>
+  <div class="mods" id="mods"></div>
+  <p class="note" style="margin-top:14px">Pay premiums over generalist ML roles from <a href="https://resources.instahyre.com/blog/ai-engineer-salary-in-india/">Instahyre, 2026</a>.</p>
+  <div class="cta" style="margin-top:36px"><a class="btn" href="#book">Book my free strategy call</a></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>This is for you if</h2>
+    <ul class="ok">
+      <li>You're a data analyst, data scientist or ML engineer with 3 to 5 years of experience</li>
+      <li>You earn ₹10 to 30 LPA and want the next band, or ₹36 to 60 LPA and want senior roles</li>
+      <li>You want GenAI and MLOps projects you can walk through in an interview</li>
+      <li>You can give <span class="fill">hours per week</span> alongside your job</li>
+    </ul>
+  </div>
+  <div>
+    <h2>It's not for you if</h2>
+    <ul class="no">
+      <li>You want a certificate for LinkedIn and little else</li>
+      <li>You expect a guaranteed salary or placement</li>
+      <li>You're new to Python and data work</li>
+      <li>You want recorded videos to watch alone</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap about">
+  <div class="photo"><span class="note">Photo of Purnachandar to add</span></div>
+  <div>
+    <h2>Your trainer, <span class="or">Purnachandar</span></h2>
+    <p>Purnachandar trains professionals in data science, data analysis, Python and AI/ML. He has run training for company teams and now works directly with individuals who want to grow their careers.</p>
+    <p><span class="fill">Add years of experience, companies trained, number of people trained, his own work background</span></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Results from past learners</h2>
+  <p>Real names, roles and outcomes only. <span class="fill">Add 2 to 3 learner stories or video testimonials, with permission</span></p>
+  <div class="slots">
+    <div class="slot"><p class="note">Learner story: name, role before and after, what they built, in their own words.</p></div>
+    <div class="slot"><p class="note">Learner story: name, role before and after, what they built, in their own words.</p></div>
+    <div class="slot"><p class="note">Company team trained: company and what the team learned, if it can be shared.</p></div>
+  </div>
+  <div class="cta" style="margin-top:36px"><a class="btn" href="#book">Book my free strategy call</a></div>
+</div></section>
+
+<section class="band" id="book"><div class="narrow c offer">
+  <h2>Book your free strategy call</h2>
+  <p>In 20 minutes we look at your current role, the next role you want, and whether this programme gets you there. If it isn't a fit, you'll hear that on the call.</p>
+  <p class="note" style="margin:0">Programme fee</p>
+  <div class="big"><span class="fill" style="font-size:.45em">price to confirm</span></div>
+  <ul class="ok">
+    <li><span class="fill">Format: live cohort, 1:1 or both</span></li>
+    <li><span class="fill">Number of sessions and programme length</span></li>
+    <li>A reviewed project in every module</li>
+    <li>Mock ML system design interviews</li>
+    <li><span class="fill">Support period after the programme</span></li>
+  </ul>
+  <div class="cta">
+    <a class="btn" href="#book">Book my free strategy call</a>
+    <a class="btn ghost" href="#book">Message on WhatsApp</a>
+    <span class="note"><span class="fill">Booking link and WhatsApp number to add</span></span>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="narrow">
+  <h2>Questions people ask</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<div class="stick" id="stick" aria-hidden="true"><span>Free 20-minute strategy call</span><a class="btn" href="#book" tabindex="-1">Book my call</a></div>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>© 2026 Purnachandar · Data and AI training</span>
+  <span><span class="fill">contact email to add</span></span>
+</div></footer>
+
+<script>
+{
+const max=150;
+const bands=[
+  ["Mid-level, 3 to 6 yrs",10,20,"₹10–20L",0],
+  ["Product cos, GCCs, GenAI roles, ~3 yrs",26,50,"₹26–50L",1],
+  ["Production AI engineer, senior",65,120,"₹65L–1.2Cr",0],
+  ["GenAI / LLM engineer, senior",80,150,"₹80L–1.5Cr",0]
+];
+document.getElementById('rows').innerHTML=bands.map(b=>`<div class="row"><span>${b[0]}</span><div class="track"><div class="bar${b[4]?' hi':''}${(b[2]-b[1])/max<.3?' out':''}" style="left:${b[1]/max*100}%;width:${(b[2]-b[1])/max*100}%">${b[3]}</div>${(b[2]-b[1])/max<.3?`<span class="lbl" style="left:${b[2]/max*100}%">${b[3]}</span>`:''}</div></div>`).join('');
+
+const mods=[
+  ["+30–50%","LLM apps: RAG and agents","Build a retrieval and agent system on real data, with evaluation, the way it runs in production."],
+  ["+25–45%","MLOps and LLMOps","Deploy, monitor and version models and LLM pipelines, so you own a project end to end."],
+  ["Interviews","ML system design","Practise designing ML systems out loud, a round top-company data interviews often include."],
+  ["Foundation","Python for production","Write clean, tested Python and PyTorch code that teams trust in production."]
+];
+document.getElementById('mods').innerHTML=mods.map(m=>`<div><span class="lift">${m[0]}</span><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+
+const faqs=[
+  ["Do you guarantee a salary hike or a job?","No. Nobody honest can. You get the skills and projects higher-paying roles ask for, and help preparing for those interviews."],
+  ["I already have certificates. How is this different?","You build working projects and get them reviewed, instead of watching videos and passing quizzes. Recruiters increasingly test with real projects, so that's what we train for."],
+  ["How much time does it take each week?","<span class=\"fill\">Hours per week and total length to confirm</span>"],
+  ["What if I miss a live session?","<span class=\"fill\">Recordings or catch-up policy to confirm</span>"],
+  ["Can my company reimburse it?","<span class=\"fill\">Confirm whether invoices for reimbursement are offered</span>"],
+  ["What is the refund policy?","<span class=\"fill\">Refund policy to confirm</span>"]
+];
+const st=document.getElementById('stick'),hero=document.querySelector('.hero'),bk=document.getElementById('book');
+let hv=true,bv=false;const upd=()=>{const on=!hv&&!bv;st.classList.toggle('on',on);st.setAttribute('aria-hidden',!on);st.querySelector('a').tabIndex=on?0:-1};
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===hero)hv=e.isIntersecting;else bv=e.isIntersecting}upd()});io.observe(hero);io.observe(bk);
+document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
