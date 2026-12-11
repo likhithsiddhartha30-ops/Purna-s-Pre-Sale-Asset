@@ -66,8 +66,8 @@ ul.no li::before{content:"";position:absolute;left:4px;top:23px;width:12px;heigh
 .photo{aspect-ratio:4/5;width:100%;max-width:240px;border-radius:10px;background:var(--panel);border:2px dashed #5a3a1a;display:grid;place-items:center;text-align:center;padding:16px}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
 .slot{border:2px dashed #5a3a1a;border-radius:10px;padding:22px;min-height:150px;background:var(--panel)}
-.offer{border:2px solid var(--or);border-radius:14px;padding:clamp(22px,4vw,44px);background:radial-gradient(ellipse at top,rgba(255,106,19,.14),transparent 60%),var(--panel)}
-.offer ul{text-align:left;max-width:520px;margin:20px auto}
+
+
 .big{font:800 clamp(36px,5vw,52px)/1 Archivo,sans-serif;margin:8px 0 14px}
 details{border-bottom:1px solid var(--rule);padding:16px 0}
 summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
@@ -79,8 +79,35 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .stick.on{transform:none}
 .stick .btn{min-height:46px;padding:0 22px;font-size:16px;box-shadow:none}
 @media(max-width:520px){.stick span{display:none}.stick .btn{width:100%}}
-footer{padding-bottom:90px!important}
 
+
+
+/* screens */
+.screen{min-height:100svh;display:flex;align-items:center;padding:clamp(48px,8vh,80px) max(5vw,16px) clamp(84px,11vh,100px)}
+.screen>.wrap,.screen>.narrow{width:100%}
+.screen h2{font-size:clamp(26px,3.1vw,38px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.split .ladder{margin-top:0}
+.split .quotes{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
+.split .quotes blockquote{font-size:18px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.head p{margin:0}
+.screen .cta{margin-top:clamp(24px,4vh,40px)}
+.cta.left{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+.mods{grid-template-columns:repeat(4,minmax(0,1fr))}
+.about{grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+.slots{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.slot{min-height:110px}
+.offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.offer{border:2px solid var(--or);border-radius:14px;padding:clamp(24px,4vw,48px);background:radial-gradient(ellipse at top left,rgba(255,106,19,.12),transparent 60%),var(--panel)}
+.fee{border-left:1px solid var(--rule);padding-left:clamp(20px,4vw,48px)}
+.fee ul{margin:0}
+.last{flex-direction:column;justify-content:center}
+.last footer{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--rule);margin-top:40px;padding-top:20px;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.split,.head,.offer{grid-template-columns:minmax(0,1fr)}.slots{grid-template-columns:minmax(0,1fr)}.fee{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:24px}.screen{min-height:0}}
+@media(max-width:560px){.mods{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.cta.left .btn{width:100%}}
+@media(min-width:861px) and (min-height:640px){html{scroll-snap-type:y proximity;scroll-padding-top:0}.hero,.screen{scroll-snap-align:start}}
 /* motion */
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes breathe{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
@@ -129,9 +156,16 @@ details[open] p{animation:fadein .3s ease-out}
   </div>
 </div></header>
 
-<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
-  <h2>Stuck at your level while the job ads keep changing?</h2>
-  <p>Most data professionals at 3 to 6 years earn about ₹10 to 20 LPA. Product companies, GCCs and GenAI roles pay ₹26 to 50 LPA at around 3 years, and they ask for skills a day job rarely teaches.</p>
+<section class="screen" style="border-top:1px solid var(--rule)"><div class="wrap split">
+  <div>
+    <h2>Stuck at your level while the job ads keep changing?</h2>
+    <p>Most data professionals at 3 to 6 years earn about ₹10 to 20 LPA. Product companies, GCCs and GenAI roles pay ₹26 to 50 LPA at around 3 years, and they ask for skills a day job rarely teaches.</p>
+    <div class="quotes">
+      <blockquote>"Lesser roles for data scientists means slower growth past the first few levels."<cite>Data scientist, <a href="https://www.teamblind.com/post/data-scientist-tc-india-eaokshc6">Blind</a></cite></blockquote>
+      <blockquote>"I complete one certification and four new pop up."<cite>IT professional, <a href="https://analyticsindiamag.com/it-services/i-am-sick-and-tired-of-constant-upskilling-expectations-in-indian-it">AIM</a></cite></blockquote>
+    </div>
+    <div class="cta left"><a class="btn" href="#book">Find out where you can move next</a></div>
+  </div>
   <div class="ladder" aria-label="Pay bands in India for data and AI roles">
     <h3>Where the pay jumps are in data and AI, India</h3>
     <p class="note">Annual pay ranges, ₹ lakh per annum</p>
@@ -139,93 +173,92 @@ details[open] p{animation:fadein .3s ease-out}
     <div class="axis"><span>0</span><span>50</span><span>100</span><span>150</span></div>
     <p class="note" style="margin:14px 0 0">Sources: <a href="https://www.businesstoday.in/latest/trends/story/from-rs-5-lpa-to-rs-45-lpa-how-indias-ai-ml-salaries-are-set-to-surge-by-2026-510353-2026-01-11">Business Today, Jan 2026</a>; <a href="https://resources.instahyre.com/blog/ai-engineer-salary-in-india/">Instahyre, 2026</a>.</p>
   </div>
-  <div class="quotes">
-    <blockquote>"Lesser roles for data scientists means slower growth past the first few levels."<cite>Data scientist, <a href="https://www.teamblind.com/post/data-scientist-tc-india-eaokshc6">Blind</a></cite></blockquote>
-    <blockquote>"In Naukri I can't find any job offering more than ~40LPA."<cite>Quoted in <a href="https://www.businesstoday.in/latest/trends/story/how-do-you-land-rs-1-crore-job-redditors-reveal-how-real-high-earners-do-it-luck-networking-or-462714-2025-01-31">Business Today</a></cite></blockquote>
-    <blockquote>"I complete one certification and four new pop up."<cite>IT professional, <a href="https://analyticsindiamag.com/it-services/i-am-sick-and-tired-of-constant-upskilling-expectations-in-indian-it">AIM</a></cite></blockquote>
-  </div>
-  <div class="cta" style="margin-top:36px"><a class="btn" href="#book">Find out where you can move next</a></div>
 </div></section>
 
-<section class="band alt" id="learn"><div class="wrap">
-  <h2>What you'll build: the skills that move pay</h2>
-  <p class="note" style="font-size:16px">Chosen from salary data. You ship a working project in each, so you have something real to show in interviews. <span class="fill">Confirm final topics</span></p>
+<section class="screen alt" id="learn"><div class="wrap">
+  <div class="head">
+    <h2>What you'll build: the skills that move pay</h2>
+    <p class="note" style="font-size:16px">Chosen from salary data. You ship a working project in each, so you have something real to show in interviews. <span class="fill">Confirm final topics</span></p>
+  </div>
   <div class="mods" id="mods"></div>
   <p class="note" style="margin-top:14px">Pay premiums over generalist ML roles from <a href="https://resources.instahyre.com/blog/ai-engineer-salary-in-india/">Instahyre, 2026</a>.</p>
-  <div class="cta" style="margin-top:36px"><a class="btn" href="#book">Book my free strategy call</a></div>
+  <div class="cta"><a class="btn" href="#book">Book my free strategy call</a></div>
 </div></section>
 
-<section class="band"><div class="wrap two">
-  <div>
-    <h2>This is for you if</h2>
-    <ul class="ok">
-      <li>You're a data analyst, data scientist or ML engineer with 3 to 5 years of experience</li>
-      <li>You earn ₹10 to 30 LPA and want the next band, or ₹36 to 60 LPA and want senior roles</li>
-      <li>You want GenAI and MLOps projects you can walk through in an interview</li>
-      <li>You can give <span class="fill">hours per week</span> alongside your job</li>
-    </ul>
+<section class="screen"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>This is for you if</h2>
+      <ul class="ok">
+        <li>You're a data analyst, data scientist or ML engineer with 3 to 5 years of experience</li>
+        <li>You earn ₹10 to 30 LPA and want the next band, or ₹36 to 60 LPA and want senior roles</li>
+        <li>You want GenAI and MLOps projects you can walk through in an interview</li>
+        <li>You can give <span class="fill">hours per week</span> alongside your job</li>
+      </ul>
+    </div>
+    <div>
+      <h2>It's not for you if</h2>
+      <ul class="no">
+        <li>You want a certificate for LinkedIn and little else</li>
+        <li>You expect a guaranteed salary or placement</li>
+        <li>You're new to Python and data work</li>
+        <li>You want recorded videos to watch alone</li>
+      </ul>
+    </div>
   </div>
-  <div>
-    <h2>It's not for you if</h2>
-    <ul class="no">
-      <li>You want a certificate for LinkedIn and little else</li>
-      <li>You expect a guaranteed salary or placement</li>
-      <li>You're new to Python and data work</li>
-      <li>You want recorded videos to watch alone</li>
-    </ul>
-  </div>
+  <div class="cta"><a class="btn" href="#book">See if you're a fit</a></div>
 </div></section>
 
-<section class="band alt"><div class="wrap about">
-  <div class="photo"><span class="note">Photo of Purnachandar to add</span></div>
-  <div>
-    <h2>Your trainer, <span class="or">Purnachandar</span></h2>
-    <p>Purnachandar trains professionals in data science, data analysis, Python and AI/ML. He has run training for company teams and now works directly with individuals who want to grow their careers.</p>
-    <p><span class="fill">Add years of experience, companies trained, number of people trained, his own work background</span></p>
+<section class="screen alt" id="about"><div class="wrap">
+  <div class="about">
+    <div class="photo"><span class="note">Photo of Purnachandar to add</span></div>
+    <div>
+      <h2>Your trainer, <span class="or">Purnachandar</span></h2>
+      <p>Purnachandar trains professionals in data science, data analysis, Python and AI/ML. He has run training for company teams and now works directly with individuals who want to grow their careers.</p>
+      <p><span class="fill">Add years of experience, companies trained, number of people trained, his own work background</span></p>
+    </div>
   </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Results from past learners</h2>
-  <p>Real names, roles and outcomes only. <span class="fill">Add 2 to 3 learner stories or video testimonials, with permission</span></p>
+  <h3 style="margin-top:clamp(24px,4vh,40px)">Results from past learners <span class="fill">add 2 to 3 real stories, with permission</span></h3>
   <div class="slots">
     <div class="slot"><p class="note">Learner story: name, role before and after, what they built, in their own words.</p></div>
     <div class="slot"><p class="note">Learner story: name, role before and after, what they built, in their own words.</p></div>
     <div class="slot"><p class="note">Company team trained: company and what the team learned, if it can be shared.</p></div>
   </div>
-  <div class="cta" style="margin-top:36px"><a class="btn" href="#book">Book my free strategy call</a></div>
 </div></section>
 
-<section class="band" id="book"><div class="narrow c offer">
-  <h2>Book your free strategy call</h2>
-  <p>In 20 minutes we look at your current role, the next role you want, and whether this programme gets you there. If it isn't a fit, you'll hear that on the call.</p>
-  <p class="note" style="margin:0">Programme fee</p>
-  <div class="big"><span class="fill" style="font-size:.45em">price to confirm</span></div>
-  <ul class="ok">
-    <li><span class="fill">Format: live cohort, 1:1 or both</span></li>
-    <li><span class="fill">Number of sessions and programme length</span></li>
-    <li>A reviewed project in every module</li>
-    <li>Mock ML system design interviews</li>
-    <li><span class="fill">Support period after the programme</span></li>
-  </ul>
-  <div class="cta">
-    <a class="btn" href="#book">Book my free strategy call</a>
-    <a class="btn ghost" href="#book">Message on WhatsApp</a>
-    <span class="note"><span class="fill">Booking link and WhatsApp number to add</span></span>
+<section class="screen" id="book"><div class="wrap offer">
+  <div>
+    <h2>Book your free strategy call</h2>
+    <p>In 20 minutes we look at your current role, the next role you want, and whether this programme gets you there. If it isn't a fit, you'll hear that on the call.</p>
+    <div class="cta left">
+      <a class="btn" href="#book">Book my free strategy call</a>
+      <a class="btn ghost" href="#book">Message on WhatsApp</a>
+    </div>
+    <p class="note" style="margin-top:12px"><span class="fill">Booking link and WhatsApp number to add</span></p>
+  </div>
+  <div class="fee">
+    <p class="note" style="margin:0">Programme fee</p>
+    <div class="big"><span class="fill" style="font-size:.45em">price to confirm</span></div>
+    <ul class="ok">
+      <li><span class="fill">Format: live cohort, 1:1 or both</span></li>
+      <li><span class="fill">Number of sessions and programme length</span></li>
+      <li>A reviewed project in every module</li>
+      <li>Mock ML system design interviews</li>
+      <li><span class="fill">Support period after the programme</span></li>
+    </ul>
   </div>
 </div></section>
 
-<section class="band alt" id="faq"><div class="narrow">
+<section class="screen alt last" id="faq"><div class="narrow">
   <h2>Questions people ask</h2>
   <div id="faqs"></div>
+  <footer>
+    <span>© 2026 Purnachandar · Data and AI training</span>
+    <span><span class="fill">contact email to add</span></span>
+  </footer>
 </div></section>
 
 <div class="stick" id="stick" aria-hidden="true"><span>Free 20-minute strategy call</span><a class="btn" href="#book" tabindex="-1">Book my call</a></div>
-
-<footer class="band" style="padding-block:28px"><div class="wrap">
-  <span>© 2026 Purnachandar · Data and AI training</span>
-  <span><span class="fill">contact email to add</span></span>
-</div></footer>
 
 <script>
 {
@@ -260,7 +293,7 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===hero)hv=
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('js');
-  const els=[...document.querySelectorAll('section h2,section > .wrap > p,section > .narrow > p,.ladder,.quotes blockquote,.mods > div,ul.ok li,ul.no li,.photo,.slot,section .cta,.offer,details')];
+  const els=[...document.querySelectorAll('section h2,section > .wrap > p,section .head p,.ladder,.quotes blockquote,.mods > div,ul.ok li,ul.no li,.photo,.slot,section .cta,.offer,details')];
   els.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,6)*0.08+'s'});
   const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   els.forEach(el=>ro.observe(el));
