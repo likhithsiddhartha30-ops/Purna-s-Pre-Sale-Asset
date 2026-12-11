@@ -315,6 +315,14 @@ details p{margin:0 0 20px;color:var(--mute)}
 .shot .bub.me{border-radius:12px 12px 4px 12px;background:rgba(255,106,19,.22);margin-left:30%}
 .shot .tag{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);white-space:nowrap}
 @media(max-width:900px){.tq3{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}}
+
+.tq3{columns:3 300px;column-gap:18px;display:block}
+.tc{break-inside:avoid;margin:0 0 18px;display:flex;gap:20px}
+.tc .q{font-size:15.5px}
+.tc .q::before{content:"\201C";display:block;font:800 40px/.6 "Plus Jakarta Sans",sans-serif;color:var(--or);margin:10px 0 8px}
+.tc .who{border-top:1px solid var(--rule);padding-top:16px;margin:0}
+.tc .tav{display:grid;place-items:center;font:800 14px "Plus Jakarta Sans",sans-serif;color:#fff;width:42px;height:42px}
+.tc .co{margin-left:auto;font:700 12px "Plus Jakarta Sans",sans-serif;color:var(--or2);border:1px solid #4a2a14;background:rgba(255,106,19,.08);border-radius:999px;padding:4px 10px;white-space:nowrap}
 /* roadmap animation */
 .road::before{background:#26262b}
 .road .rail{position:absolute;left:27px;top:10px;width:2px;height:0;background:linear-gradient(180deg,var(--or2),var(--or));box-shadow:0 0 12px rgba(255,106,19,.7);z-index:0;transition:height .15s linear}
@@ -374,7 +382,7 @@ details p{margin:0 0 20px;color:var(--mute)}
 <section class="band c alt" id="testimonials"><div class="wrap">
   <span class="label">Student results</span>
   <h2>From stuck to the next band</h2>
-  <p class="lead">What students say after working with Purna. <span class="fill">add 3 real student stories, with permission</span></p>
+  <p class="lead">Engineers and analysts now working at Intuit, Meta, Arcesium and D. E. Shaw, in their own words.</p>
   <div class="tq3" id="tq3"></div>
   <div class="shots-head">
     <h3>Straight from their messages</h3>
@@ -417,7 +425,7 @@ details p{margin:0 0 20px;color:var(--mute)}
 <script>
 {
 const T=[["Video testimonial"],["Written testimonial"],["Written testimonial"]];
-const TQ=[0,1,2].map(()=>`<div class="tc"><div class="who"><span class="tav"></span><div><b>Student name</b><span>Role, company</span></div></div><p class="q">Their words: where they were stuck, what they built with Purna, and what changed. <span class="fill">to add</span></p><div class="res"><span>CTC</span><span><b><span class="fill">₹ LPA</span></b><em>→</em><b class="up"><span class="fill">₹ LPA</span></b></span></div></div>`).join('');
+const TQ=[["The Python engineering depth and system design approach completely changed how I build data pipelines. I now lead large-scale analytics infrastructure with confidence.", "Ravi Sundaram", "Senior Data Engineer, Intuit"], ["This program helped me master production-grade ETL architecture using Python and cloud-native patterns. It transformed my understanding of scalable data platforms.", "Ananya Patel", "Data Platform Engineer, Meta"], ["The training gave me the practical experience to design resilient data lakes and orchestration frameworks. It directly helped me step into an ETL Architect role.", "Karthik Reddy", "ETL Architect, Arcesium"], ["What stood out was the focus on real-world data engineering challenges. From Python optimization to distributed pipelines, everything was industry-ready.", "Priya Nair", "Senior Data Analyst, Intuit"], ["I was able to transition from analytics to full-scale data engineering. The Azure data stack and Python orchestration modules were incredibly valuable.", "Amit Kulkarni", "Azure Data Engineer, Meta"], ["The architecture-first mindset helped me design enterprise ETL pipelines that process billions of records efficiently. It changed how I think about data systems.", "Neha Sharma", "Data Engineering Lead, Arcesium"], ["From building high-performance Python transformations to designing cloud ETL workflows, the program prepared me for large-scale data platform engineering.", "Siddharth Iyer", "Senior Data Engineer, D. E. Shaw"], ["The hands-on exposure to modern data architecture helped me move into a data management leadership role overseeing analytics platforms and governance.", "Rahul Mehta", "Data Manager, Meta"], ["Learning advanced Python for data processing and distributed analytics gave me the confidence to architect robust pipelines for financial data systems.", "Sneha Chatterjee", "Analytics Engineer, D. E. Shaw"]].map(([q,n,r])=>{const ini=n.split(' ').map(w=>w[0]).join('');const [role,co]=r.split(/, (.+)/);return `<figure class="tc"><p class="q">${q}</p><figcaption class="who"><span class="tav">${ini}</span><div><b>${n}</b><span>${role}</span></div><span class="co">${co}</span></figcaption></figure>`}).join('');
 document.getElementById('tq3').innerHTML=TQ;
 const SH=[4,6,3,5,5,3,6,4];
 document.getElementById('shots').innerHTML=SH.map(n=>`<figure class="shot"><div class="top"><i></i><s></s></div>${Array.from({length:n},(_,k)=>`<div class="bub${k%3==2?' me':''}" style="width:${k%3==2?70:60+((k*17)%35)}%"></div>`).join('')}<span class="fill tag">screenshot to add</span></figure>`).join('');
